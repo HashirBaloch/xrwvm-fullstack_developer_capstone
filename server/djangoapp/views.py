@@ -38,6 +38,7 @@ def login_user(request):
         data = {"userName": username, "status": "Authenticated"}
     return JsonResponse(data)
 
+
 def logout_request(request):
     logout(request)
     data = {"userName": ""}
@@ -90,6 +91,8 @@ def registration(request):
 # Create a `add_review` view to submit a review
 # def add_review(request):
 # ...
+
+
 def get_cars(request):
     count = CarMake.objects.filter().count()
     print(count)
@@ -103,6 +106,7 @@ def get_cars(request):
             "CarMake": car_model.car_make.name,
         })
     return JsonResponse({"CarModels": cars})
+
 
 def get_dealerships(request, state="All"):
     if state == "All":
@@ -133,6 +137,7 @@ def get_dealer_reviews(request, dealer_id):
         return JsonResponse({"status": 200, "reviews": reviews})
     else:
         return JsonResponse({"status": 400, "message": "Bad Request"})
+
 
 @csrf_exempt
 def add_review(request):
